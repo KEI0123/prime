@@ -1,0 +1,32 @@
+/* 結果を横に並べて折り返すためのスタイル */
+#results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; /* 結果間のスペース */
+}
+
+.result-item {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  text-align: center;
+  background-color: #f4f4f4;
+  inline-size: max-content;
+  min-width: 80px;
+}
+
+.result-item-three {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  text-align: center;
+  background-color: #ffe5e5;
+  inline-size: max-content;
+  min-width: 80px;
+}
+
+h1,
+h2 {
+  font-family: Arial, sans-serif;
+  color: #333;
+}
