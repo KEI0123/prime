@@ -1,5 +1,5 @@
-// エラトステネスの篩で 10^5 までの素数リストを作成
-const sieveLimit = 100000;
+// エラトステネスの篩で 10^6 までの素数リストを作成
+const sieveLimit = 1000000;  // 100万までの素数リストを作成
 const smallPrimes = [];
 const isPrimeArray = Array(sieveLimit + 1).fill(true);
 
@@ -17,8 +17,11 @@ function initializeSieve() {
 
 // 試し割り法による素数判定
 function isPrime(n) {
-    if (n < sieveLimit) return isPrimeArray[n];
+    if (n <= sieveLimit) {
+        return isPrimeArray[n];
+    }
 
+    // nがsieveLimitより大きい場合、smallPrimesで試し割り
     for (let p of smallPrimes) {
         if (p * p > n) break;  // √N までの素数で割り切れなければ素数
         if (n % p === 0) return false;
@@ -29,7 +32,8 @@ function isPrime(n) {
 // DFSを用いた順列生成
 function dfs(nums, path, k, result) {
     if (path.length === k) {
-        let num = path.reduce((acc, digit) => acc * Math.pow(10, String(digit).length) + digit, 0);
+        // 数字を整数に変換
+        let num = parseInt(path.join(''), 10);
         let remainingNums = nums.filter(n => !path.includes(n));
         result.push({ num, remainingNums });
         return;
