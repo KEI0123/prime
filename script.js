@@ -15,46 +15,15 @@ function initializeSieve() {
     }
 }
 
-// Miller-Rabin 素数判定法
-function millerRabin(n, iterations = 5) {
-    if (n < 2) return false;
-    if (n % 2 === 0) return n === 2;
-    if (isPrimeArray[n]) return true;
-
-    let d = n - 1;
-    while (d % 2 === 0) {
-        d /= 2;
-    }
-
-    for (let i = 0; i < iterations; i++) {
-        let a = 2 + Math.floor(Math.random() * (n - 3));
-        let x = BigInt(a) ** BigInt(d) % BigInt(n);
-        if (x === 1n || x === BigInt(n - 1)) continue;
-
-        let isComposite = true;
-        let tempD = d;
-        while (tempD !== n - 1) {
-            x = (x * x) % BigInt(n);
-            tempD *= 2;
-            if (x === 1n) return false;
-            if (x === BigInt(n - 1)) {
-                isComposite = false;
-                break;
-            }
-        }
-        if (isComposite) return false;
-    }
-    return true;
-}
-
-// 最適化した素数判定関数
+// 試し割り法による素数判定
 function isPrime(n) {
     if (n < sieveLimit) return isPrimeArray[n];
 
     for (let p of smallPrimes) {
+        if (p * p > n) break;  // √N までの素数で割り切れなければ素数
         if (n % p === 0) return false;
     }
-    return millerRabin(n);
+    return true;
 }
 
 // DFSを用いた順列生成
@@ -111,7 +80,7 @@ function generatePermutations() {
 
             // 余りの数の素数判定をするかどうかチェックボックスで決定
             if (checkRemainder && canMakePrime(remainingNums)) {
-                resultElement.classList.add("result-item-three");
+                resultElement.classList.add("result-item-remain");
             }
 
             resultElement.textContent = num;
